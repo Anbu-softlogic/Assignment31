@@ -1,0 +1,35 @@
+import org.testng.annotations.Test;
+
+public class TestNGAssignment {
+
+    @Test(priority = 1)
+    public void EmployeeRegister() {
+        System.out.println("Employee Register");
+    }
+
+    @Test(priority = 2, dependsOnMethods = "EmployeeRegister")
+    public void EmployeeLogin() {
+        System.out.println("Employee Login");
+    }
+
+    @Test(priority = 3, dependsOnMethods = "EmployeeLogin")
+    public void EmployeeTask() {
+        System.out.println("Employee Task");
+    }
+
+    @Test(priority = 4, dependsOnMethods = "EmployeeTask")
+    public void EmployeeSalary() {
+        System.out.println("Employee Salary");
+    }
+}
+L:
+Output:
+Employee Register
+Employee Login
+Employee Task
+Employee Salary
+
+===============================================
+Default test
+Tests run: 4, Failures: 0, Skips: 0
+===============================================
